@@ -23,9 +23,9 @@ Capture the identifier the project already uses for this unit (ticket key, issue
 
 Then, in one line, the **end** the project is working toward. Then the part that does the work: **the relevant open units in the active milestone, and what each blocked one is blocked on.** Two or three lines, by identifier.
 
-That list is what makes an agent post. An agent knowing only its own deliverable treats everything else it meets as noise, having nothing to measure it against, and the cost lands on whichever unit later pays full price to rediscover it. An agent that knows U-143 has been stuck on the thing it just worked out will say so. The reciprocity is structural rather than moral: whoever reads this list is on it next week.
+That list tells an agent which discoveries are worth reporting. An agent knowing only its own deliverable treats everything else it meets as noise, and the cost lands on whichever unit later pays full price to rediscover it. The manager routes a relevant finding to the worker that needs it.
 
-Where the project has a board this is a listing, not an investigation. A handoff remains open until a matching report or manager recovery decision closes it; a returned attempt may still await verification, integration, or a retry. Use manager acceptance decisions to identify accepted units. Carry the manager's reader allocation; a peer's request for help is not a grant.
+This is a listing, not an investigation. After dispatch, a handoff remains open until a schema-valid report or manager recovery decision closes it; a returned attempt may still await verification, integration, or a retry. Use durable acceptance records to identify accepted units and native runtime state, when available, to identify live ones. Carry the manager's reader allocation; another worker's request is not a grant.
 
 The list is also what is most likely to be misread as permission, so the handoff states which way it cuts: **what other units need decides what you report; the boundary decides what you do.** Section 4 is what this agent may act on, and it wins.
 
@@ -90,8 +90,10 @@ Omit the heading along with the section. A heading with a placeholder under it i
 Workspace
 - <repo root>
 - Target: <package or path>
-- <workspace and branch under project policy; setup commands for dependencies, env files, caches>
+- <exact base SHA and base ref; workspace and branch under project policy>
+- <setup commands for dependencies, env files, caches>
 - <commit, push, and PR policy; absolute path to the existing untracked board, if any>
+- <native manager messaging route, if available>
 - <for parallel writers: governing decision, shared-file owners, and serialized operations>
 
 Authoritative context
@@ -110,9 +112,9 @@ Project state
 
 Where the others are stuck
 <open units by identifier; for each blocked one, what it is blocked on>
-Anything you learn that would unblock one of these goes in your report, and on the
-board as a note where the project has one. It does not widen this unit: what other
-units need decides what you report, the boundary below decides what you do.
+Anything you learn that would unblock one of these goes in your report. The manager
+routes it through native messaging or the next dispatch. It does not widen this unit:
+what other units need decides what you report, the boundary below decides what you do.
 
 Required reading
 <exact paths to guidance files, verified to exist>
@@ -179,7 +181,7 @@ When another agent invoked this skill in order to dispatch the work itself, disp
 
 ## Grounding rules
 
-- **Every path in the prompt exists.** A wrong path costs the receiving agent more than an omitted one, because it spends its first minutes proving the handoff wrong.
+- **Every path exists and the base revision resolves.** A wrong path or revision costs the receiving agent more than an omission, because it spends its first minutes proving the handoff wrong.
 - **Nothing refers to this conversation.** No "as we discussed", no "the file we just changed", no pronoun whose referent is in this session. The receiving agent has none of it.
 - **Point, do not paraphrase.** Restate only what lives in no file: the decisions, the boundary, the authority order.
 - **Instruct it to report gaps, not infer them.** Surface missing facts that change behaviour, scope, or acceptance. Permit routine reversible implementation choices consistent with the contract, and report material assumptions.

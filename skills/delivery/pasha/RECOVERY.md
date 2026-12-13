@@ -1,46 +1,21 @@
 # Resume the manager
 
-After compaction, a restart, or taking over existing work, complete this sequence
-before dispatching or accepting work:
+After compaction, restart, takeover, missing reports, or interrupted workers, complete this sequence before dispatching or accepting:
 
-1. Locate the existing board from the continuation or handoff's absolute path;
-   otherwise locate it through project-board. Read the README checkpoint first.
-2. List decisions and posts. Read governing and newer decisions, outstanding
-   objections, live handoffs, and reports awaiting acceptance. Follow source
-   pointers for disputed claims; accepted history needs no wholesale reread.
-3. Reconcile live grants against actual workers and workspaces. A dispatch
-   recorded without a worker identifier may have succeeded: establish its
-   outcome before retrying. Use the interrupted-attempt procedure below for
-   missing reports or uncertain worker state. Preserve reserved boundaries.
-4. Refresh the checkpoint from that evidence, including budgets and the exact
-   next action. Resume only within recovered authority and limits. If the board
-   is lost, reconstruct from durable decisions, tracker, branches, and worker
-   state; name gaps and resolve any uncertainty that prevents the next action.
+1. Read the durable milestone, authority order, operating limits, acceptance records, and board path. Locate the existing board through those records or an active handoff, not by creating a replacement.
+2. Query native agent and workspace state when available, including archived runtime records. Join unit and attempt metadata to saved handoffs. Read governing decisions and reports awaiting acceptance.
+3. Reconcile each live handoff with its actual runtime worker and workspace. A finished agent without a schema-valid report is unresolved. A missing report, idle label, or archived conversation alone does not prove termination.
+4. Check Git for reported, integrated, and released revisions independently. Legacy posts without current schema identifiers are historical evidence only; never use their filenames alone to infer live grants.
+5. Establish the exact next dispatch, wait, acceptance, integration, recovery, or user decision. Update the durable milestone only when that reconciliation changes meaningful project state.
 
-Completion criterion: pending acceptance, live grants, authority, limits, and
-next action are reconciled with sources. A conversation summary alone does not
-establish them.
+Completion criterion: pending acceptance, live grants, authority, limits, revisions, and next action are reconciled against their owning systems. A conversation summary alone establishes none of them.
 
-# Recover interrupted attempts
+# Recover an interrupted attempt
 
-Use this procedure when a handoff lacks a report and its worker may have stopped,
-or when reconciliation leaves an attempt's working state uncertain.
+1. Match the handoff to the native runtime worker and workspace. Inspect actual status and recent activity when available. If the attempt has not reported and can safely continue, resume the same attempt through native messaging; use guaranteed or queued delivery when the instruction must arrive.
+2. If it cannot continue, establish that the worker and its commands have stopped before reopening its boundary. Keep the boundary reserved while termination is uncertain.
+3. Inspect the branch, commits, uncommitted changes, surviving artifacts, and tracker state. Preserve recoverable work and distinguish verified results from unverified changes. Missing temporary files are missing evidence.
+4. Obtain a final report when the worker can provide one. Otherwise append a manager recovery decision and its durable copy. Name the handoff, termination evidence, surviving revision and workspace, verification gaps, and remainder. Do not impersonate the worker or infer acceptance from a closed tracker item.
+5. A retry after a report or recovery decision gets a new attempt and identity. Reuse the workspace when its preserved state is useful, but create a fresh agent context and carry the prior report or recovery decision. Accept only through normal verification and integration checks.
 
-1. Match the grant to the worker and workspace. Check the worker's actual state;
-   a missing report or an idle task label alone does not prove termination. If
-   it can resume safely, retain the grant. Before reassigning its boundary,
-   confirm it has stopped, including any commands it left running. If that
-   cannot be established, keep the boundary reserved and name the uncertainty.
-2. Inspect the branch, commits, uncommitted changes, surviving artifacts, and
-   tracker state. Preserve recoverable work and distinguish verified results
-   from unverified changes. Missing temporary files are missing evidence.
-3. Obtain a final report when the worker can provide one. Otherwise append a
-   manager decision closing the interrupted attempt and revoking its grant.
-   Name the handoff, termination evidence, surviving revision and workspace,
-   verification gaps, and remaining work. Do not impersonate the worker or
-   infer acceptance from a closed tracker item. Persist the decision under the
-   board's durable-record rule.
-4. Refresh the manager checkpoint in the board README. A retry carries the
-   prior report, or the recovery decision when no report exists, and states
-   what to resume, what was lost, and what must be verified again. Accept a
-   completed unit only through the normal acceptance step.
+Archive the old agent or workspace only after every recoverable revision and artifact is preserved and no live boundary depends on it.

@@ -73,27 +73,35 @@ the act of reporting. Pairs with a handoff, one each way.
 _Avoid_: summary, update, status
 
 **Board**:
-The directory in a repository where the agents on one project coordinate:
-dispatches, reports, and decisions, and nothing else. A blackboard, not a chat.
-One project has exactly one. It lives in `.tmp/` and is never committed, so it is
-the project's working memory and never its record.
+The directory in a repository holding one project's handoffs, reports, and
+consequential decisions, and nothing else. One project has exactly one active
+board. It lives in `.tmp/` and is never committed, so it is working memory, not
+a runtime registry or durable record.
 _Avoid_: channel, queue, inbox
 
-**Manager checkpoint**:
-The current resume index in the board README: milestone, unit states, live
-grants, pending decisions, budgets, and next action, with source pointers.
-Refreshed at coordination transitions and reconciled after compaction or restart.
-It summarizes evidence and authority; it creates neither.
+**Orchestrator**:
+The runtime that supplies live agents, isolated workspaces, execution state,
+and native messaging when those capabilities exist. Runtime completion is not
+acceptance.
+_Avoid_: manager, authority, acceptance system
+
+**Native messaging**:
+The orchestrator's built-in route for manager follow-ups, worker checkpoints,
+and completion notices. Pasha prefers it over board messages and falls back to
+the next dispatch or human relay when it is absent.
+_Avoid_: board chat, peer authorization
+
+**Acceptance record**:
+The durable tracker or PR receipt naming the accepted unit, report, verified
+revision or artifact, required integration state, and remainder. It records
+acceptance without creating a routine board decision.
+_Avoid_: runtime status, completion notification
 
 **Post**:
-One file on a board. Always a claim to verify against the repository, except a
-decision, which is the only kind that binds.
+One file on a board: a handoff, report, or decision. A handoff binds only its
+issued identity, a report is evidence to verify, and a decision binds what it
+names.
 _Avoid_: message, note, entry
-
-**Note**:
-A post carrying a finding, a need, an offer, a tool, or an objection between
-peers. It binds nobody, and it carries the basis of every claim it makes. The
-only kind a peer may act on unprompted is an objection, which halts.
 
 **Grant**:
 What a handoff issues along with an identity: the unit, the boundary, and
@@ -123,15 +131,18 @@ Who can reach a skill: **model-invoked** (model or user) or **user-invoked**
 - A **Skill** has exactly one **Invocation** mode
 - A **Handoff** carries exactly one **Authority order**, and states the project's
   one **End** plus the open **Units** and what each blocked one is blocked on
-- A **Handoff** dispatches an **Attempt** of a **Unit**; its **Report** or a
-  manager recovery decision closes the attempt, and **Acceptance** closes the
-  unit. A batch shares one grant across independent units and returns one report
-  per item
+- A **Handoff** dispatches an **Attempt** of a **Unit**; its schema-valid
+  **Report** or a manager recovery decision closes the attempt. **Acceptance**
+  follows verification and the required integration state; final closure may
+  also require release or owner checks. A batch shares one grant across
+  independent units and returns one report per item
 - A **Unit** has exactly one **Boundary**, which the **Handoff** states and the
   **Report** answers against
-- A **Board** holds many **Posts**, and every **Handoff** and **Report** is one
+- A **Board** holds **Handoffs**, **Reports**, and decisions, and nothing else
 - A **Handoff** issues exactly one **Grant**. One write **Grant** is the default;
   explicitly user-authorized parallel writers require a bounded manager decision
+- An **Orchestrator** may own live execution and **Native messaging**, never
+  **Acceptance**. An **Acceptance record** lives outside the ephemeral **Board**
 
 ## Flagged ambiguities
 

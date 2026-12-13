@@ -27,7 +27,7 @@ One of these, chosen before anything else is written, because a verdict picked l
 
 The signals arrive before the verdict does, and they are behavioural: a third distinct approach to the same obstacle, needing access or tooling the handoff never named, or noticing that you have changed *what* you are doing rather than *how*. Each of those means the unit was scoped wrong, not that you were close. An agent that cannot finish rarely stops on its own; it reaches further, and every step of that reaching is work somebody has to unpick later.
 
-The verdict closes this attempt and its grant. The manager accepts the unit separately against verification and the required integration state; `COMPLETE` alone does not assert that a branch is merged or the unit accepted.
+A schema-valid report closes this attempt and its grant when the project has a board; otherwise delivery to the dispatcher closes it. The manager accepts the unit separately against verification and the required integration state. `COMPLETE` alone does not assert that a branch is merged, the unit accepted, or a release made.
 
 ## 2. Establish what landed
 
@@ -68,7 +68,7 @@ This is knowledge, not scope. You were right not to act on it, and you would be 
 
 Two things belong here that a summary always loses. The first is the wrong turn: the approach that looked right and was not, and how far in that became clear. The second is anything you built for yourself that another unit could run as-is, a script, a fixture, a query, a repro case. Commit it to the repository and give the path, never the contents.
 
-Where the project has a board, each of these is also a note on it, so it reaches the agent working now instead of waiting on the manager to relay it.
+The manager routes a relevant finding to live workers through native messaging or their next dispatch. If the finding requires affected work to stop, choose `BLOCKED`, name the objection and every affected unit, and file the report now. A peer discovery never authorizes more work.
 
 ## 7. Report what is unresolved
 
