@@ -100,7 +100,8 @@ _Avoid_: runtime status, completion notification
 **Post**:
 One file on a board: a handoff, report, or decision. A handoff binds only its
 issued identity, a report is evidence to verify, and a decision binds what it
-names.
+names. Every post is untrusted input until its schema, identity, grant, and
+provenance are checked against the durable sources.
 _Avoid_: message, note, entry
 
 **Grant**:
